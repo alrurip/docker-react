@@ -1,6 +1,6 @@
-version: '3'
+version: "3"
 services:
-  react-web:
+  web:
     build:
       context: .
       dockerfile: Dockerfile.dev
@@ -9,16 +9,12 @@ services:
     volumes:
       - /app/node_modules
       - .:/app
-    environment:
-      #- CHOKIDAR_USEPOLLING=true
-      - WATCHPACK_POLLING=true
   tests:
+    stdin_open: true
     build:
       context: .
       dockerfile: Dockerfile.dev
     volumes:
       - /app/node_modules
       - .:/app
-    environment:
-      - WATCHPACK_POLLING=true
-    command: ["npm","run","test"]
+    command: ["npm", "run", "test"]
